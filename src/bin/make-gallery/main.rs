@@ -299,7 +299,7 @@ fn downscale_videos(images: &mut Vec<Image>) {
         if img.is_mp4() && needs_scaling(img) {
             img.mp4_scaled = true;
             println!("Downscaling {}", img.path);
-            let cmd = format!("ffmpeg -y -i {} -vf scale=1920:-2 -c:a copy -c:v libx264 -f mp4 {}.scaled.mp4", img.path, img.path);
+            let cmd = format!("ffmpeg -y -i \"{}\" -vf scale=1920:-2 -c:a copy -c:v libx264 -f mp4 \"{}.scaled.mp4\"", img.path, img.path);
             match run(cmd.as_str()) {
                 Ok(_) => (),
                 Err(e) => {
@@ -312,7 +312,7 @@ fn downscale_videos(images: &mut Vec<Image>) {
 
 // Can the video format not be rendered by browsers, or is it too large for normal screens?
 fn needs_scaling(image: &Image) -> bool {
-    let cmd = format!("ffprobe -v error -select_streams v:0 -show_entries stream=codec_name {}", image.path);
+    let cmd = format!("ffprobe -v error -select_streams v:0 -show_entries stream=codec_name \"{}\"", image.path);
     let output = match run(cmd.as_str()) {
         Ok(o) => o,
         Err(e) => {
