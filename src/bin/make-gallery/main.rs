@@ -286,7 +286,10 @@ fn read_exif(use_fn_date: bool) -> Result<Vec<Image>, String> {
             continue;
         }
         if line.starts_with("GPS Position") {
-            images[index].location = Some(line[line.rfind(": ").unwrap() + 2 ..].to_string());
+            let pos = Some(line[line.rfind(": ").unwrap() + 2 ..].to_string());
+            if pos.as_deref() != Some("0 deg 0' 0.00\" N, 0 deg 0' 0.00\" E") {
+                images[index].location = pos;
+            }
             continue;
         }
     }
