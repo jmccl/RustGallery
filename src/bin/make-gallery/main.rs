@@ -302,7 +302,11 @@ fn downscale_videos(images: &mut Vec<Image>) {
         if img.is_mp4() && needs_scaling(img) {
             img.mp4_scaled = true;
             println!("Downscaling {}", img.path);
-            let cmd = format!("ffmpeg -y -i \"{}\" -vf scale=1920:-2 -c:a copy -c:v libx264 -f mp4 \"{}.scaled.mp4\"", img.path, img.path);
+
+//          let cmd = format!("ffmpeg -y -i \"{}\" -vf scale=1920:-2 -c:a copy -c:v libx264 -f mp4 \"{}.scaled.mp4\"", img.path, img.path);
+
+            // convert the audio channel to something mp4 understands
+            let cmd = format!("ffmpeg -y -i \"{}\" -vf scale=1920:-2 -c:a aac -b:a 192k -c:v libx264 -f mp4 \"{}.scaled.mp4\"", img.path, img.path);
             match run(cmd.as_str()) {
                 Ok(_) => (),
                 Err(e) => {
