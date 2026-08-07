@@ -76,9 +76,9 @@ fn main() {
         PathBuf::new()
     };
     path.push(MD_FILE);
-    let _ = fs::write(path, serde_json::to_string_pretty(&images).unwrap());
 
     if metadata_only {
+        let _ = fs::write(path, serde_json::to_string_pretty(&images).unwrap());
         return;
     }
 
@@ -86,6 +86,7 @@ fn main() {
     
     downscale_videos(&mut images);
 
+    let _ = fs::write(path, serde_json::to_string_pretty(&images).unwrap());
 
     save_html();
 }
