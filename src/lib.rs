@@ -378,6 +378,11 @@ fn return_raw_file(request: &mut http::Request, file_name: &str, gallery_path: &
 }
 
 fn respond(buffer: &mut NginxBuffer, content_type: &str) -> core::Status {
+    if buffer.last_chain.is_null() {
+        // Nothing was written (unreadable file, encode failure); don't dereference a null chain.
+        return core::Status::from(HTTPStatus::INTERNAL_SERVER_ERROR);
+    }
+
     unsafe {
         (*(*buffer.last_chain).buf).set_last_buf(1);
     }

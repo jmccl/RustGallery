@@ -20,7 +20,6 @@ use image::ImageError;
 use image::DynamicImage;
 use image::GenericImage;
 use image::imageops::FilterType;
-use image::imageops::resize;
 use image::imageops::thumbnail;
 use image::ImageBuffer;
 use image::ImageResult;
@@ -192,7 +191,8 @@ fn make_preview_from_range(images: &Vec<Image>, start: usize, end: usize, file_n
 
     }
 
-    buffer.save(file_name.as_str()).expect("Failed to save thumbnails");
+    // jpg has no alpha channel
+    DynamicImage::ImageRgba8(buffer).to_rgb8().save(file_name.as_str()).expect("Failed to save thumbnails");
 }
 
 fn make_mp4_preview(image: &Image) {
@@ -221,9 +221,12 @@ pub fn resize_image(path: &Path, width: u32, height: u32, buffer: &mut dyn Write
         size_percent = 1.0;
     }
 
-    let resized = resize(&image, (image.width() as f64 * size_percent).floor() as u32,
-                                 (image.height() as f64 * size_percent).floor() as u32, FilterType::Gaussian);
+    // DynamicImage::resize_exact keeps the source color type (RGB for a jpg); the jpeg encoder rejects RGBA.
+    let resized = image.resize_exact((image.width() as f64 * size_percent).floor() as u32,
+                                     (image.height() as f64 * size_percent).floor() as u32, FilterType::Gaussian);
 
-    let _ = resized.write_with_encoder(JpegEncoder::new(buffer));
+    if let Err(e) = resized.write_with_encoder(JpegEncoder::new(buffer)) {
+        eprintln!("Unable to encode {} as jpeg: {}", path.display(), e);
+    }
 
 }
