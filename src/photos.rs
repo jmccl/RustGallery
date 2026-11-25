@@ -15,7 +15,7 @@ use chrono::NaiveDateTime;
 use serde::{ Deserialize, Serialize };
 
 use image::codecs::jpeg::JpegEncoder;
-use image::io::Reader as ImageReader;
+use image::ImageReader;
 use image::ImageError;
 use image::DynamicImage;
 use image::GenericImage;
