@@ -63,3 +63,9 @@ To copy a directory (gallery) to s3:
 ```
    aws s3 cp <directory> s3://<bucketname>/<directory> --recursive
 ```
+
+To update an s3 gallery that exists, but has been locally modified:
+
+```
+aws s3 sync <directory> s3://<bucketname>/<directory/ --size-only
+```
