@@ -67,5 +67,5 @@ To copy a directory (gallery) to s3:
 To update an s3 gallery that exists, but has been locally modified:
 
 ```
-aws s3 sync <directory> s3://<bucketname>/<directory/ --size-only
+   aws s3 sync <directory> s3://<bucketname>/<directory/ --size-only
 ```
